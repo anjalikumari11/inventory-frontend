@@ -1,0 +1,25 @@
+.products-page {
+  --product-lavender: var(--color-lavender);
+  --product-periwinkle: var(--color-periwinkle);
+  --product-dusty-purple: var(--color-dusty-purple);
+  --product-soft-pink: var(--color-soft-pink);
+  --product-rose: var(--color-rose);
+  --product-glass: var(--bg-card);
+  --product-glass-hover: #18191d;
+  --product-border: var(--glass-border);
+  --product-text: var(--text-primary);
+  --product-text-secondary: var(--text-secondary);
+  --product-text-dark: var(--text-dark);
+  --product-gold: var(--color-gold);
+  --product-success: var(--color-success);
+  --product-shadow: rgba(0, 0, 0, .3);
+  color-scheme: dark;
+  background: transparent;
+}
+
+.product-glass-card {
+  border: 1px solid var(--product-border);
+  border-radius: var(--radius-card);
+  background: var(--product-glass);
+  box-shadow: var(--shadow-card);
+}

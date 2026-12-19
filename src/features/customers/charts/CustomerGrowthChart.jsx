@@ -1,0 +1,6 @@
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+function CustomerGrowthChart({ data = [] }) {
+  return <div className="customer-growth-chart" role="img" aria-label="Unique customers accumulated from orders over the last six months"><ResponsiveContainer width="100%" height="100%"><AreaChart data={data} margin={{top:12,right:12,left:-24,bottom:0}}><defs><linearGradient id="customerGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#d4b46c" stopOpacity=".28"/><stop offset="100%" stopColor="#d4b46c" stopOpacity="0"/></linearGradient></defs><CartesianGrid vertical={false} stroke="rgba(255,255,255,.055)"/><XAxis dataKey="month" axisLine={false} tickLine={false} tick={{fill:'#777b83',fontSize:10}}/><YAxis axisLine={false} tickLine={false} tick={{fill:'#777b83',fontSize:9}}/><Tooltip contentStyle={{background:'#202226',border:'1px solid #2a2c30',borderRadius:11,color:'#f5f5f5'}} labelStyle={{color:'#d4b46c'}}/><Area type="monotone" dataKey="customers" stroke="#d4b46c" strokeWidth={2} fill="url(#customerGold)" animationDuration={900} activeDot={{r:4,fill:'#f5f5f5',stroke:'#d4b46c',strokeWidth:2}}/></AreaChart></ResponsiveContainer></div>
+}
+
+export default CustomerGrowthChart

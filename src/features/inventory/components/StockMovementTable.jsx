@@ -1,0 +1,13 @@
+import { useDeferredValue, useMemo, useState } from 'react'
+import { Search } from 'lucide-react'
+import { movementLabels, movementTypes } from '../constants/movementTypes'
+import { formatDateTime, formatQuantity } from '../utils/inventoryHelpers'
+
+function StockMovementTable({ movements, productId }) {
+  const [search, setSearch] = useState('')
+  const [type, setType] = useState('all')
+  const deferred = useDeferredValue(search.toLowerCase())
+  const filtered = useMemo(() => movements.filter((movement) => (!productId || movement.productId === productId) && (type === 'all' || movement.type === type) && (!deferred || `${movement.name} ${movement.sku} ${movement.orderReference || ''} ${movement.purchaseReference || ''}`.toLowerCase().includes(deferred))), [movements, productId, type, deferred])
+  return <section className="movement-section"><div className="movement-filters"><label><Search /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Product, SKU or reference..." /></label><select value={type} onChange={(event) => setType(event.target.value)}><option value="all">All movement types</option>{movementTypes.map((movement) => <option key={movement} value={movement}>{movementLabels[movement]}</option>)}</select></div>{filtered.length ? <div className="movement-table-wrap"><table className="movement-table"><thead><tr><th>Movement</th><th>Product</th><th>Type</th><th>Quantity</th><th>From → To</th><th>Balance</th><th>Reference / Reason</th><th>Performed By</th><th>Source</th><th>Date</th></tr></thead><tbody>{filtered.map((movement) => <tr key={movement.id}><td><strong>{movement.id}</strong></td><td className="movement-product"><img src={movement.image} alt="" /><span>{movement.name}<small>{movement.sku}</small></span></td><td><span className={`movement-type movement-type--${movement.quantity < 0 ? 'out' : 'in'}`}>{movementLabels[movement.type] || movement.type}</span></td><td className={movement.quantity < 0 ? 'quantity-out' : 'quantity-in'}>{movement.quantity > 0 ? '+' : ''}{formatQuantity(movement.quantity)}</td><td>{movement.sourceBucket} → {movement.destinationBucket}</td><td>{formatQuantity(movement.previousBalance)} → {formatQuantity(movement.updatedBalance)}</td><td>{movement.orderReference || movement.purchaseReference || movement.adjustmentReason || '—'}</td><td>{movement.performedBy || '—'}</td><td>{movement.source || '—'}</td><td>{formatDateTime(movement.createdAt)}</td></tr>)}</tbody></table></div> : <div className="inventory-empty glass-card"><h3>No stock movement history</h3><p>No immutable ledger entries match the selected filters.</p></div>}</section>
+}
+export default StockMovementTable

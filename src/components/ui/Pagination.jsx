@@ -1,0 +1,2 @@
+function Pagination({ page, pages, onChange }) { return <nav className="flex justify-center gap-2" aria-label="Pagination">{Array.from({ length: pages }, (_, index) => <button className={`size-9 rounded-full border border-white/25 ${page === index + 1 ? 'bg-white text-[var(--text-dark)]' : 'bg-white/10 text-white'}`} type="button" key={index} onClick={() => onChange(index + 1)}>{index + 1}</button>)}</nav> }
+export default Pagination

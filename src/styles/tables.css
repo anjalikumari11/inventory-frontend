@@ -1,0 +1,22 @@
+.glass-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    background: var(--bg-card);
+}
+
+.glass-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.glass-table th,
+.glass-table td {
+    padding: .85rem 1rem;
+    border-bottom: 1px solid var(--border-default);
+    text-align: left;
+}
+
+.glass-table tbody tr:hover {
+    background: var(--bg-hover);
+}

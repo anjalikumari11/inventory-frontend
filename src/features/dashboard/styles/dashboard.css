@@ -1,0 +1,25 @@
+.dashboard-hero {
+  background:
+    radial-gradient(circle at var(--spotlight-x, 52%) var(--spotlight-y, 42%), rgba(212,180,108,.1), transparent 30%),
+    linear-gradient(115deg, #141518, #101114);
+  border-color: var(--glass-border);
+  box-shadow: var(--shadow-card);
+}
+
+.product-stage::after {
+  position: absolute;
+  right: 19%;
+  bottom: 7%;
+  left: 19%;
+  height: 12%;
+  border-radius: 50%;
+  background: rgba(0,0,0,.65);
+  filter: blur(14px);
+  content: '';
+  transform: translate(var(--shadow-x, 0), 0);
+}
+
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  opacity: 0.08;
+}

@@ -1,0 +1,15 @@
+.recharts-cartesian-grid-horizontal line {
+    stroke: rgba(255, 255, 255, .06);
+}
+
+.recharts-text {
+    fill: var(--text-muted);
+}
+
+.chart-glass-tooltip {
+    border: 1px solid var(--border-default);
+    border-radius: 14px;
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-soft);
+}

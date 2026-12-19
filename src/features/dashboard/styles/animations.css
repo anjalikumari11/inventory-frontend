@@ -1,0 +1,57 @@
+@keyframes bottleFloat {
+  0%, 100% { transform: translate3d(var(--parallax-x, 0), var(--parallax-y, 0), 0) rotate(8deg); }
+  50% { transform: translate3d(var(--parallax-x, 0), calc(var(--parallax-y, 0) - 12px), 0) rotate(5deg); }
+}
+
+@keyframes capsuleFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--capsule-rotate, 20deg)); }
+  50% { transform: translate3d(var(--capsule-drift, 6px), -10px, 0) rotate(calc(var(--capsule-rotate, 20deg) + 18deg)); }
+}
+
+@keyframes orbitParticle {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+@keyframes metricLoad {
+  from { width: 0; }
+}
+
+.animated-bottle {
+  animation: bottleFloat 6s ease-in-out infinite;
+  transform-origin: 50% 70%;
+  will-change: transform;
+}
+
+.floating-capsule {
+  animation: capsuleFloat var(--capsule-duration, 6s) ease-in-out var(--capsule-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.orbit-particle {
+  offset-path: ellipse(42% 28% at 50% 50%);
+  animation: orbitParticle 7s linear infinite;
+}
+
+.metric-progress {
+  animation: metricLoad 900ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.product-showcase-paused .animated-bottle,
+.product-showcase-paused .floating-capsule,
+.product-showcase-paused .orbit-particle {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-bottle,
+  .floating-capsule,
+  .orbit-particle,
+  .metric-progress {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .floating-capsule:nth-child(n + 4) { display: none; }
+}

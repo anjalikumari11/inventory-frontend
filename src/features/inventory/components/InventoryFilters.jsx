@@ -1,0 +1,7 @@
+import { RotateCcw, Search } from 'lucide-react'
+
+function InventoryFilters({ items, filters }) {
+  const categories = [...new Set(items.map((item) => item.category))]
+  return <section className="inventory-filters glass-card"><label className="inventory-search"><Search /><span className="sr-only">Search inventory</span><input value={filters.search} onChange={(event) => filters.setSearch(event.target.value)} placeholder="Search product or SKU..." /></label><label><span className="sr-only">Category</span><select value={filters.category} onChange={(event) => filters.setCategory(event.target.value)}><option value="all">All categories</option>{categories.map((category) => <option key={category}>{category}</option>)}</select></label><label><span className="sr-only">Stock status</span><select value={filters.status} onChange={(event) => filters.setStatus(event.target.value)}><option value="all">All stock statuses</option><option value="in">In Stock</option><option value="low">Low Stock</option><option value="out">Out of Stock</option></select></label><label><span className="sr-only">Sort inventory</span><select value={filters.sort} onChange={(event) => filters.setSort(event.target.value)}><option value="name-asc">Product name</option><option value="available-desc">Available: high to low</option><option value="available-asc">Available: low to high</option><option value="updated-desc">Recently updated</option></select></label><button type="button" onClick={filters.reset}><RotateCcw />Reset</button></section>
+}
+export default InventoryFilters

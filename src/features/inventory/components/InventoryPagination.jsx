@@ -1,0 +1,3 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+function InventoryPagination({ page, pageCount, onChange }) { if (pageCount <= 1) return null; return <nav className="inventory-pagination" aria-label="Inventory pages"><button type="button" disabled={page === 1} onClick={() => onChange(page - 1)}><ChevronLeft /></button>{Array.from({ length: pageCount }, (_, index) => <button type="button" className={page === index + 1 ? 'is-active' : ''} key={index} onClick={() => onChange(index + 1)}>{index + 1}</button>)}<button type="button" disabled={page === pageCount} onClick={() => onChange(page + 1)}><ChevronRight /></button></nav> }
+export default InventoryPagination

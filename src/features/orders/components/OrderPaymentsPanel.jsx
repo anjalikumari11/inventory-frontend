@@ -1,0 +1,17 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useState } from 'react'
+import toast from 'react-hot-toast'
+import { paymentsApi } from '../../../api/payments.api'
+import { orderKeys } from '../hooks/useOrders'
+
+const moneyActions = new Set(['add','collect','refund'])
+
+function OrderPaymentsPanel({ orderId, payments = [] }) {
+  const queryClient=useQueryClient()
+  const [form,setForm]=useState({action:'add',ref:'',source:'',amount:'',date:new Date().toISOString().slice(0,10),choice:'split',decision:''})
+  const mutation=useMutation({mutationFn:(payload)=>paymentsApi.update(orderId,payload),onSuccess:async()=>{toast.success('Payment operation confirmed');await queryClient.invalidateQueries({queryKey:orderKeys.all})},onError:(error)=>toast.error(error.userMessage||'Payment operation failed')})
+  const update=(key,value)=>setForm((current)=>({...current,[key]:value}))
+  const submit=(event)=>{event.preventDefault();const payload={action:form.action};if(form.action==='choice'){payload.choice=form.choice;payload.confirmed=true}else{if(form.ref.trim())payload.ref=form.ref.trim();if(moneyActions.has(form.action)){payload.source=form.source.trim();payload.amount=Number(form.amount);payload.date=form.date;if(form.action==='refund')payload.decision=form.decision.trim()}}if(!window.confirm('Submit this payment action? Verify payment sources outside this application before confirming.'))return;mutation.mutate(payload)}
+  return <section className="order-detail-panel order-payments-panel"><header><div><h2>Payments</h2><p>Amounts entered here are rupees. Backend balances remain authoritative.</p></div></header><div className="order-payment-list">{payments.length?payments.map((payment,index)=><pre key={payment.id??payment.ref??index}>{JSON.stringify(payment,null,2)}</pre>):<p>No payment entries saved on this order.</p>}</div><form className="order-book-form" onSubmit={submit}><label>Action<select className="api-field" value={form.action} onChange={(event)=>update('action',event.target.value)}><option value="add">Add</option><option value="verify">Verify</option><option value="fail">Fail</option><option value="choice">Change payment choice</option><option value="collect">Collect</option><option value="refund">Refund</option></select></label>{form.action==='choice'?<label>Payment choice<select className="api-field" value={form.choice} onChange={(event)=>update('choice',event.target.value)}><option value="split">Advance + COD</option><option value="cod">Full COD</option><option value="prepaid">Full prepaid</option></select></label>:<label>Payment reference<input value={form.ref} onChange={(event)=>update('ref',event.target.value)} required /></label>}{moneyActions.has(form.action)&&<><label>Source<input value={form.source} onChange={(event)=>update('source',event.target.value)} required /></label><label>Amount (₹)<input type="number" min="0" step="0.01" value={form.amount} onChange={(event)=>update('amount',event.target.value)} required /></label><label>Date<input type="date" value={form.date} onChange={(event)=>update('date',event.target.value)} required /></label>{form.action==='refund'&&<label>Refund decision<input value={form.decision} onChange={(event)=>update('decision',event.target.value)} required /></label>}</>}<button className="orders-primary-button" type="submit" disabled={mutation.isPending}>{mutation.isPending?'Submitting…':'Submit payment action'}</button></form></section>
+}
+export default OrderPaymentsPanel
