@@ -1,18 +1,19 @@
 import axios from 'axios'
 import { clearAuthSession, getAccessToken, getRefreshToken, setAuthSession } from './authSession'
 
-export const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4317'
+export const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://192.168.1.16:4317'
 export const isApiConfigured = Boolean(apiBaseUrl)
+const withCredentials = import.meta.env.VITE_API_WITH_CREDENTIALS === 'true'
 
 const apiClient = axios.create({
   baseURL: apiBaseUrl,
-  withCredentials: true,
+  withCredentials,
   timeout: 15_000,
   xsrfCookieName: import.meta.env.VITE_CSRF_COOKIE_NAME || 'XSRF-TOKEN',
   xsrfHeaderName: import.meta.env.VITE_CSRF_HEADER_NAME || 'X-XSRF-TOKEN',
 })
 
-const refreshClient = axios.create({ baseURL: apiBaseUrl, timeout:15_000, withCredentials:true })
+const refreshClient = axios.create({ baseURL: apiBaseUrl, timeout:15_000, withCredentials })
 let refreshPromise = null
 
 apiClient.interceptors.request.use((config) => {
