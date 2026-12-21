@@ -1,21 +1,59 @@
-let accessToken = null
-let refreshToken = null
-let admin = null
 
-export function getAccessToken() { return accessToken }
-export function getRefreshToken() { return refreshToken }
-export function getSessionAdmin() { return admin }
+const SESSION_KEY = 'ayudravya_auth_session'
+
+function readSession() {
+  try {
+    const stored = localStorage.getItem(SESSION_KEY)
+    return stored ? JSON.parse(stored) : null
+  } catch {
+    return null
+  }
+}
+
+export function getAccessToken() {
+  return readSession()?.accessToken || null
+}
+
+export function getRefreshToken() {
+  return readSession()?.refreshToken || null
+}
+
+export function getSessionAdmin() {
+  return readSession()?.admin || null
+}
 
 export function setAuthSession(payload) {
-  accessToken = payload?.accessToken || null
-  refreshToken = payload?.refreshToken || null
-  admin = payload?.admin || null
-  window.dispatchEvent(new CustomEvent('ayudravya:session', { detail: { admin } }))
+  const previous = readSession()
+
+  const session = {
+    accessToken: payload?.accessToken || null,
+    refreshToken: payload?.refreshToken || null,
+    admin: payload?.admin ?? previous?.admin ?? null,
+  }
+
+  if (!session.accessToken || !session.refreshToken) {
+    throw new Error('Invalid authentication response')
+  }
+
+  localStorage.setItem(
+    SESSION_KEY,
+    JSON.stringify(session)
+  )
+
+  window.dispatchEvent(
+    new CustomEvent('ayudravya:session', {
+      detail: { admin: session.admin },
+    })
+  )
 }
 
 export function clearAuthSession() {
-  accessToken = null
-  refreshToken = null
-  admin = null
-  window.dispatchEvent(new CustomEvent('ayudravya:session', { detail: { admin:null } }))
+  localStorage.removeItem(SESSION_KEY)
+
+  window.dispatchEvent(
+    new CustomEvent('ayudravya:session', {
+      detail: { admin: null },
+    })
+  )
 }
+
